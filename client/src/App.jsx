@@ -1,6 +1,7 @@
-import { Link, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { useKorpa } from "./KorpaContext";
 import { useAuth } from "./AuthContext";
+import Logo from "./Logo";
 import Meni from "./pages/Meni";
 import Korpa from "./pages/Korpa";
 import Prijava from "./pages/Prijava";
@@ -22,24 +23,42 @@ function App() {
 
   return (
     <>
-      <nav>
-        <Link to="/">Meni</Link> | <Link id="link-korpa" to="/korpa">Korpa ({brojKomada})</Link> |{" "}
-        {korisnik ? (
-          <>
-            <Link id="link-moje-porudzbine" to="/moje-porudzbine">Moje porudžbine</Link> |{" "}
-            <span id="prijavljen-korisnik">Zdravo, {korisnik.ime}</span> |{" "}
-            <Link to="/promena-lozinke">Promena lozinke</Link> |{" "}
-            <button id="odjava-dugme" onClick={odjaviSe}>
-              Odjavi se
-            </button>
-          </>
-        ) : (
-          <>
-            <Link id="link-prijava" to="/prijava">Prijava</Link> |{" "}
-            <Link id="link-registracija" to="/registracija">Registracija</Link>
-          </>
-        )}
-      </nav>
+      <header className="zaglavlje">
+        <nav>
+          <Link to="/" className="logo-link" aria-label="Poruchi početna">
+            <Logo />
+          </Link>
+          <div className="nav-linkovi">
+            <NavLink to="/" end>
+              Meni
+            </NavLink>
+            {korisnik ? (
+              <>
+                <NavLink id="link-moje-porudzbine" to="/moje-porudzbine">
+                  Moje porudžbine
+                </NavLink>
+                <NavLink to="/promena-lozinke">Promena lozinke</NavLink>
+                <span id="prijavljen-korisnik">Zdravo, {korisnik.ime}</span>
+                <button id="odjava-dugme" className="dugme-obrub" onClick={odjaviSe}>
+                  Odjavi se
+                </button>
+              </>
+            ) : (
+              <>
+                <NavLink id="link-prijava" to="/prijava">
+                  Prijava
+                </NavLink>
+                <NavLink id="link-registracija" to="/registracija">
+                  Registracija
+                </NavLink>
+              </>
+            )}
+            <Link id="link-korpa" to="/korpa" className="korpa-link">
+              Korpa ({brojKomada})
+            </Link>
+          </div>
+        </nav>
+      </header>
       <main>
         <Routes>
           <Route path="/" element={<Meni />} />
@@ -53,6 +72,11 @@ function App() {
           <Route path="*" element={<p>Stranica ne postoji.</p>} />
         </Routes>
       </main>
+      <footer className="podnozje">
+        <Logo />
+        <p>Topla hrana, brzo poručena. Plaćanje na kasi ili karticom.</p>
+        <small>© 2026 Poruchi · projekat iz Softverskog inženjerstva</small>
+      </footer>
     </>
   );
 }

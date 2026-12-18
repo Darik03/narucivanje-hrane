@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import { poveziBazu } from "./db.js";
 import authRoutes from "./routes/auth.js";
-
+import jelaRoutes from "./routes/jela.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/jela", jelaRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });

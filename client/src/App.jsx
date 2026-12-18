@@ -6,6 +6,9 @@ import Korpa from "./pages/Korpa";
 import Prijava from "./pages/Prijava";
 import Registracija from "./pages/Registracija";
 import PromenaLozinke from "./pages/PromenaLozinke";
+import Porucivanje from "./pages/Porucivanje";
+import Potvrda from "./pages/Potvrda";
+import MojePorudzbine from "./pages/MojePorudzbine";
 
 function App() {
   const { brojKomada } = useKorpa();
@@ -23,6 +26,7 @@ function App() {
         <Link to="/">Meni</Link> | <Link id="link-korpa" to="/korpa">Korpa ({brojKomada})</Link> |{" "}
         {korisnik ? (
           <>
+            <Link id="link-moje-porudzbine" to="/moje-porudzbine">Moje porudžbine</Link> |{" "}
             <span id="prijavljen-korisnik">Zdravo, {korisnik.ime}</span> |{" "}
             <Link to="/promena-lozinke">Promena lozinke</Link> |{" "}
             <button id="odjava-dugme" onClick={odjaviSe}>
@@ -43,7 +47,10 @@ function App() {
           <Route path="/prijava" element={<Prijava />} />
           <Route path="/registracija" element={<Registracija />} />
           <Route path="/promena-lozinke" element={<PromenaLozinke />} />
-          <Route path="*" element={<p>Stranica joÅ¡ ne postoji.</p>} />
+          <Route path="/porucivanje" element={<Porucivanje />} />
+          <Route path="/potvrda" element={<Potvrda />} />
+          <Route path="/moje-porudzbine" element={<MojePorudzbine />} />
+          <Route path="*" element={<p>Stranica ne postoji.</p>} />
         </Routes>
       </main>
     </>

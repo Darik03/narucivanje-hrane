@@ -2,6 +2,7 @@ import express from "express";
 import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
+import { zahtevajPrijavu } from "../middleware/auth.js";
 
 const router = express.Router();
 
@@ -51,6 +52,34 @@ router.post("/login", async (req, res) => {
       token,
       korisnik: { id: user._id, ime: user.ime, email: user.email, uloga: user.uloga },
     });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ poruka: "Greška na serveru" });
+  }
+});
+
+router.put("/promena-lozinke", zahtevajPrijavu, async (req, res) => {
+  const { staraLozinka, novaLozinka } = req.body ?? {};
+
+  if (typeof staraLozinka !== "string" || typeof novaLozinka !== "string") {
+    return res.status(400).json({ poruka: "Stara i nova lozinka su obavezne" });
+  }
+  if (novaLozinka.length < 8) {
+    return res.status(400).json({ poruka: "Nova lozinka mora imati bar 8 karaktera" });
+  }
+
+  try {
+    const user = await User.findById(req.korisnik.id);
+    if (!user) {
+      return res.status(404).json({ poruka: "Korisnik ne postoji" });
+    }
+    if (!(await bcrypt.compare(staraLozinka, user.lozinka))) {
+      return res.status(401).json({ poruka: "Stara lozinka nije tačna" });
+    }
+
+    user.lozinka = await bcrypt.hash(novaLozinka, 10);
+    await user.save();
+    res.json({ poruka: "Lozinka je promenjena" });
   } catch (err) {
     console.error(err);
     res.status(500).json({ poruka: "Greška na serveru" });

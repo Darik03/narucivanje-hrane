@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Jelo from "../models/Jelo.js";
 import Porudzbina from "../models/Porudzbina.js";
-import { zahtevajPrijavu } from "../middleware/auth.js";
+import { samoAdmin, zahtevajPrijavu } from "../middleware/auth.js";
 
 const router = express.Router();
 
